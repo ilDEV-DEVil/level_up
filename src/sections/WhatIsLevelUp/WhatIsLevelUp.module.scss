@@ -1,0 +1,6 @@
+@use '../../styles/tokens' as *;
+
+.section {
+  padding: $space-2xl $space-lg;
+  background-color: $color-grey-light;
+}

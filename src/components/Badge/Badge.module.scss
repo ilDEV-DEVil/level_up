@@ -1,0 +1,31 @@
+@use '../../styles/tokens' as *;
+
+.badge {
+  display: inline-block;
+  padding: $space-xs $space-sm;
+  font-family: $font-pixel;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: $radius-sm;
+  white-space: nowrap;
+  text-transform: uppercase;
+
+  &.tbd {
+    background-color: rgba($color-accent, 0.1);
+    color: $color-accent;
+    border: 1px solid $color-accent;
+  }
+
+  &.'working-title' {
+    background-color: rgba($color-grey, 0.1);
+    color: $color-grey;
+    border: 1px solid $color-grey;
+  }
+
+  &.info {
+    background-color: rgba($color-black, 0.05);
+    color: $color-black;
+    border: 1px solid $color-black;
+  }
+}

@@ -1,0 +1,29 @@
+@use '../../styles/tokens' as *;
+
+.heading {
+  margin-bottom: $space-xl;
+
+  h2 {
+    margin-bottom: $space-md;
+  }
+
+  p {
+    color: $color-grey;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  &.center {
+    text-align: center;
+
+    p {
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  &.left {
+    text-align: left;
+  }
+}

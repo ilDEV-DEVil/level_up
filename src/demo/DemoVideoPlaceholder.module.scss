@@ -1,0 +1,68 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xl;
+  align-items: center;
+}
+
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, $color-grey-light 0%, $color-grey 100%);
+  border-radius: $radius-md;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-md;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba($color-black, 0.03) 2px,
+      rgba($color-black, 0.03) 4px
+    );
+    pointer-events: none;
+  }
+}
+
+.icon {
+  font-size: 4rem;
+  color: $color-black;
+  opacity: 0.3;
+}
+
+.label {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: $color-black;
+}
+
+.description {
+  margin: 0;
+  max-width: 400px;
+  text-align: center;
+  color: $color-black;
+  opacity: 0.6;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.closing {
+  text-align: center;
+  color: $color-grey;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}

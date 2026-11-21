@@ -1,0 +1,65 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/breakpoints' as *;
+
+.section {
+  padding: $space-2xl $space-lg;
+  background-color: $color-white;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $space-xl;
+  margin-top: $space-xl;
+
+  @media (max-width: $bp-tablet - 1px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.step {
+  position: relative;
+  padding: $space-lg;
+  background-color: $color-grey-light;
+  border-radius: $radius-md;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: $color-accent;
+  color: $color-white;
+  font-family: $font-heading;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border-radius: $radius-md;
+  margin-bottom: $space-md;
+  flex-shrink: 0;
+}
+
+.content {
+  flex: 1;
+
+  h3 {
+    margin: 0 0 $space-sm 0;
+    font-size: 1.125rem;
+    color: $color-black;
+  }
+
+  p {
+    margin: 0;
+    color: $color-grey;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+}
+
+.divider {
+  display: none;
+}

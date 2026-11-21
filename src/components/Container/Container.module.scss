@@ -1,0 +1,12 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/breakpoints' as *;
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $space-lg;
+
+  @include respond-to('tablet') {
+    padding: $space-xl;
+  }
+}

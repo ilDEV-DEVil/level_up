@@ -1,0 +1,74 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/breakpoints' as *;
+
+.footer {
+  background-color: $color-black;
+  color: $color-white;
+  padding: $space-xl $space-lg;
+  margin-top: $space-2xl;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xl;
+  text-align: center;
+
+  @include respond-to('desktop') {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+.cta {
+  flex: 1;
+
+  h3 {
+    margin: 0 0 $space-md 0;
+    color: $color-white;
+  }
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  align-items: center;
+
+  @include respond-to('desktop') {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  a {
+    color: $color-white;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: opacity $transition-base;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-accent;
+      outline-offset: 2px;
+    }
+
+    span {
+      display: inline;
+      color: $color-grey;
+      font-size: 0.85rem;
+      margin-left: $space-sm;
+    }
+  }
+}
+
+.copyright {
+  margin: 0;
+  color: $color-grey;
+  font-size: 0.875rem;
+}

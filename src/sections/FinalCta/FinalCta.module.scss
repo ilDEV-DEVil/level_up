@@ -1,0 +1,30 @@
+@use '../../styles/tokens' as *;
+
+.section {
+  padding: $space-2xl $space-lg;
+  background: linear-gradient(135deg, $color-black 0%, #1a1a1a 100%);
+  color: $color-white;
+  text-align: center;
+}
+
+.content {
+  max-width: 600px;
+  margin: 0 auto;
+
+  h2 {
+    margin: 0 0 $space-md 0;
+    color: $color-white;
+    font-size: 2rem;
+  }
+
+  p {
+    margin: 0 0 $space-lg 0;
+    color: $color-grey-light;
+    font-size: 1.25rem;
+    line-height: 1.6;
+  }
+}
+
+.button {
+  display: inline-block;
+}

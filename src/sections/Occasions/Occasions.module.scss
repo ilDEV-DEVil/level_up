@@ -1,0 +1,23 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/breakpoints' as *;
+
+.section {
+  padding: $space-2xl $space-lg;
+  background-color: $color-grey-light;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: $space-lg;
+  margin-top: $space-xl;
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  text-align: center;
+  padding: $space-lg;
+}

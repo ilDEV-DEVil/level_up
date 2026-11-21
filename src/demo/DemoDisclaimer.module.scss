@@ -1,0 +1,22 @@
+@use '../styles/tokens' as *;
+
+.disclaimer {
+  text-align: center;
+  margin-bottom: $space-2xl;
+  padding: $space-lg;
+  background-color: rgba($color-accent, 0.05);
+  border: 1px solid rgba($color-accent, 0.2);
+  border-radius: 8px;
+}
+
+.title {
+  margin: 0 0 $space-md 0;
+  color: $color-black;
+}
+
+.message {
+  margin: 0;
+  color: $color-grey;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}

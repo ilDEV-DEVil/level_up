@@ -1,0 +1,96 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/breakpoints' as *;
+
+.hero {
+  padding: $space-2xl $space-lg;
+  background-color: $color-white;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: $space-2xl;
+
+  @media (max-width: $bp-tablet - 1px) {
+    flex-direction: column-reverse;
+    gap: $space-xl;
+  }
+}
+
+.text {
+  flex: 1;
+}
+
+.payoff {
+  margin: 0 0 $space-md 0;
+  color: $color-accent;
+  font-family: $font-heading;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.promise {
+  margin: 0 0 $space-md 0;
+  font-size: 1.5rem;
+  color: $color-black;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.subtitle {
+  margin: 0 0 $space-lg 0;
+  font-size: 1.0625rem;
+  color: $color-grey;
+  line-height: 1.8;
+}
+
+.visual {
+  flex: 1;
+
+  @media (max-width: $bp-tablet - 1px) {
+    width: 100%;
+  }
+}
+
+.cta {
+  display: flex;
+  gap: $space-md;
+  flex-wrap: wrap;
+
+  @media (max-width: $bp-tablet - 1px) {
+    flex-direction: column;
+  }
+}
+
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-md $space-lg;
+  background-color: transparent;
+  color: $color-accent;
+  border: 2px solid $color-accent;
+  border-radius: $radius-md;
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all $transition-base;
+
+  &:hover {
+    background-color: $color-accent;
+    color: $color-white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: $bp-tablet - 1px) {
+    width: 100%;
+  }
+}

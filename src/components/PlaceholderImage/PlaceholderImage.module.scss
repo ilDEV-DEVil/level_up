@@ -1,0 +1,60 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.placeholder {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  &.square {
+    aspect-ratio: 1;
+  }
+
+  &.'16-9' {
+    aspect-ratio: 16 / 9;
+  }
+
+  &.'4-3' {
+    aspect-ratio: 4 / 3;
+  }
+
+  &.auto {
+    min-height: 300px;
+  }
+
+  &.light {
+    background-color: $color-grey-light;
+  }
+
+  &.dark {
+    background-color: $color-grey;
+  }
+}
+
+.content {
+  text-align: center;
+  padding: $space-lg;
+  pointer-events: none;
+
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.label {
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: $color-black;
+  margin: 0;
+}
+
+.hint {
+  font-size: 0.875rem;
+  color: $color-black;
+  opacity: 0.6;
+  margin: 0;
+}

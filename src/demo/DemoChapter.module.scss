@@ -1,0 +1,83 @@
+@use '../styles/tokens' as *;
+@use '../styles/mixins' as *;
+
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.header {
+  text-align: center;
+
+  h2 {
+    margin: 0;
+    color: $color-black;
+  }
+}
+
+.ambience {
+  margin: $space-lg 0;
+}
+
+.dialogue {
+  background-color: $color-black;
+  color: $color-white;
+  padding: $space-lg;
+  border-radius: $radius-md;
+  line-height: 1.8;
+}
+
+.character {
+  margin: 0 0 $space-md 0;
+  font-family: $font-heading;
+  font-weight: 600;
+  color: $color-accent;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.text {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: $color-white;
+}
+
+.nextButton {
+  align-self: flex-start;
+  padding: $space-md $space-lg;
+  background-color: $color-accent;
+  color: $color-white;
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all $transition-base;
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  &:hover {
+    background-color: darken($color-accent, 10%);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    @include focus-outline;
+  }
+}
+
+.progress {
+  margin: 0;
+  font-size: 0.875rem;
+  color: $color-grey;
+  text-align: right;
+}

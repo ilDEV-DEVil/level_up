@@ -1,0 +1,50 @@
+@use 'tokens' as *;
+
+// Reduced motion support
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// Flex center
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Visually hidden (a11y)
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// Pixel border effect (8-bit style)
+@mixin pixel-border($color: $color-accent) {
+  box-shadow:
+    4px 4px 0px 0px $color,
+    8px 8px 0px 0px rgba($color, 0.5);
+}
+
+// Focus outline (accessible)
+@mixin focus-outline {
+  outline: 2px solid $color-accent;
+  outline-offset: 2px;
+}
+
+// Smooth transition with reduced-motion respect
+@mixin smooth-transition($properties: all, $duration: $transition-base) {
+  transition: $properties $duration $transition-easing;
+
+  @include reduced-motion {
+    transition: none;
+  }
+}

@@ -1,0 +1,31 @@
+@use '../styles/tokens' as *;
+@use '../styles/breakpoints' as *;
+
+.demo {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: $space-xl $space-lg;
+  min-height: calc(100vh - 200px);
+}
+
+.nav {
+  margin-top: $space-2xl;
+  text-align: center;
+}
+
+.link {
+  display: inline-block;
+  color: $color-accent;
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity $transition-base;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
