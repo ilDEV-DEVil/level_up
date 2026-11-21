@@ -28,9 +28,11 @@
   background-color: $color-grey-light;
   border: 2px solid transparent;
   border-radius: $radius-md;
-  font-family: $font-heading;
-  font-size: 1rem;
-  font-weight: 600;
+  font-family: $font-pixel;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+  font-weight: 400;
   text-align: left;
   cursor: pointer;
   transition: all $transition-base;

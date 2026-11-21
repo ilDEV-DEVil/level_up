@@ -73,9 +73,11 @@
   color: $color-accent;
   border: 2px solid $color-accent;
   border-radius: $radius-md;
-  font-family: $font-heading;
-  font-weight: 600;
-  font-size: 1rem;
+  font-family: $font-pixel;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
   text-decoration: none;
   cursor: pointer;
   transition: all $transition-base;

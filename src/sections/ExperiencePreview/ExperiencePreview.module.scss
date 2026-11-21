@@ -20,8 +20,11 @@
   padding: $space-md $space-lg;
   background-color: $color-accent;
   color: $color-white;
-  font-family: $font-heading;
-  font-weight: 600;
+  font-family: $font-pixel;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
   text-decoration: none;
   border-radius: $radius-md;
   transition: all $transition-base;

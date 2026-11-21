@@ -3,14 +3,14 @@ import styles from './PlaceholderImage.module.scss';
 
 interface PlaceholderImageProps {
   label: string;
-  aspectRatio?: 'square' | '16-9' | '4-3' | 'auto';
+  aspectRatio?: 'square' | 'wide' | 'standard' | 'auto';
   tone?: 'light' | 'dark';
   className?: string;
 }
 
 export default function PlaceholderImage({
   label,
-  aspectRatio = '16-9',
+  aspectRatio = 'wide',
   tone = 'light',
   className = '',
 }: PlaceholderImageProps) {

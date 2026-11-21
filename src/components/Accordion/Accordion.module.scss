@@ -22,9 +22,11 @@
   gap: $space-md;
   background-color: $color-white;
   border: none;
-  font-family: $font-heading;
-  font-size: 1rem;
-  font-weight: 600;
+  font-family: $font-pixel;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+  font-weight: 400;
   text-align: left;
   cursor: pointer;
   transition: all $transition-base;

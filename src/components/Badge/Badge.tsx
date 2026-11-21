@@ -3,7 +3,7 @@ import styles from './Badge.module.scss';
 
 interface BadgeProps {
   label: string;
-  type?: 'tbd' | 'working-title' | 'info';
+  type?: 'tbd' | 'workingtitle' | 'info';
   className?: string;
 }
 
