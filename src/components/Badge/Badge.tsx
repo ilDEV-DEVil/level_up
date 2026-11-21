@@ -1,4 +1,3 @@
-import React from 'react';
 import styles from './Badge.module.scss';
 
 interface BadgeProps {
@@ -7,14 +6,20 @@ interface BadgeProps {
   className?: string;
 }
 
+const NES_MODIFIER_BY_TYPE: Record<string, string> = {
+  tbd: 'is-primary',
+  workingtitle: 'is-dark',
+  info: 'is-dark',
+};
+
 export default function Badge({
   label,
   type = 'info',
   className = '',
 }: BadgeProps) {
   return (
-    <span className={`${styles.badge} ${styles[type]} ${className}`}>
-      {label}
+    <span className={`nes-badge ${styles.badge} ${className}`}>
+      <span className={NES_MODIFIER_BY_TYPE[type]}>{label}</span>
     </span>
   );
 }

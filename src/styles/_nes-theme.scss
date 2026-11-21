@@ -1,0 +1,76 @@
+@use 'tokens' as *;
+
+// Ri-tema NES.css sulla palette LEVEL UP! (arancione/bianco/grigi/nero)
+// La tecnica "pixel bevel" di NES.css usa 2 colori per variante:
+// il colore base e un tono più scuro per l'ombra interna (bevel/focus/active)
+$accent-dark: darken($color-accent, 15%);
+
+// --- Bottoni primari (CTA) → arancione invece del blu di default ---
+.nes-btn.is-primary {
+  color: $color-white;
+  background-color: $color-accent;
+}
+
+.nes-btn.is-primary::after {
+  box-shadow: inset -4px -4px $accent-dark;
+}
+
+.nes-btn.is-primary:hover {
+  color: $color-white;
+  background-color: $accent-dark;
+}
+
+.nes-btn.is-primary:hover::after {
+  box-shadow: inset -6px -6px $accent-dark;
+}
+
+.nes-btn.is-primary:focus {
+  box-shadow: 0 0 0 6px rgba($accent-dark, 0.3);
+}
+
+.nes-btn.is-primary:active:not(.is-disabled)::after {
+  box-shadow: inset 4px 4px $accent-dark;
+}
+
+// --- Container scuro → nero del design system invece del grigio scuro NES ---
+.nes-container.is-dark {
+  color: $color-white;
+  background-color: $color-black;
+}
+
+.nes-container.is-dark::after {
+  background-color: $color-black;
+}
+
+.nes-container.is-dark.with-title > .title {
+  color: $color-white;
+  background-color: $color-black;
+}
+
+// --- Badge "Da confermare" / etichette → arancione invece del blu ---
+.nes-badge span.is-primary:first-child {
+  background-color: $color-accent;
+  box-shadow: 0 0.5em $color-accent, 0 -0.5em $color-accent, 0.5em 0 $color-accent, -0.5em 0 $color-accent;
+}
+
+.nes-badge.is-splited span.is-primary:first-child {
+  background-color: $color-accent;
+  box-shadow: 0 0.5em $color-accent, 0 -0.5em $color-accent, 0 0 $color-accent, -0.5em 0 $color-accent;
+}
+
+.nes-badge.is-splited span.is-primary:last-child {
+  background-color: $color-accent;
+  box-shadow: 0 0.5em $color-accent, 0 -0.5em $color-accent, 0.5em 0 $color-accent, 0 0 $color-accent;
+}
+
+// --- Font pixellato solo su bottoni, badge e titoli dei container (non sul testo corpo) ---
+.nes-btn,
+.nes-badge {
+  font-family: $font-pixel;
+}
+
+.nes-container.with-title > .title {
+  font-family: $font-pixel;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}

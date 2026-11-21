@@ -6,7 +6,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: $radius-md;
   overflow: hidden;
 
   &.square {
@@ -25,12 +24,10 @@
     min-height: 300px;
   }
 
+  // Il tono "dark" usa .nes-container.is-dark (vedi _nes-theme.scss) per lo sfondo nero;
+  // il tono "light" resta sullo sfondo trasparente del nes-container di base, qui coloriamo di grigio chiaro.
   &.light {
     background-color: $color-grey-light;
-  }
-
-  &.dark {
-    background-color: $color-grey;
   }
 }
 
@@ -48,13 +45,13 @@
   font-family: $font-heading;
   font-weight: 600;
   font-size: 1.125rem;
-  color: $color-black;
+  color: inherit;
   margin: 0;
 }
 
 .hint {
   font-size: 0.875rem;
-  color: $color-black;
-  opacity: 0.6;
+  color: inherit;
+  opacity: 0.7;
   margin: 0;
 }

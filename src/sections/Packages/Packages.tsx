@@ -23,6 +23,7 @@ export default function Packages() {
               description={pkg.tagline}
               variant={pkg.id === 'completo' ? 'featured' : 'default'}
               className={styles.card}
+              footer={<div className={styles.price}>{pkg.price}</div>}
             >
               <div className={styles.packageContent}>
                 <p className={styles.packageDescription}>{pkg.description}</p>
@@ -44,10 +45,6 @@ export default function Packages() {
                 {pkg.note && (
                   <p className={styles.note}>{pkg.note}</p>
                 )}
-              </div>
-
-              <div slot="footer" className={styles.footer}>
-                <div className={styles.price}>{pkg.price}</div>
               </div>
             </Card>
           ))}

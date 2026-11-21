@@ -1,4 +1,3 @@
-import React from 'react';
 import styles from './PlaceholderImage.module.scss';
 
 interface PlaceholderImageProps {
@@ -16,7 +15,7 @@ export default function PlaceholderImage({
 }: PlaceholderImageProps) {
   return (
     <div
-      className={`${styles.placeholder} ${styles[aspectRatio]} ${styles[tone]} ${className}`}
+      className={`nes-container ${tone === 'dark' ? 'is-dark' : ''} ${styles.placeholder} ${styles[aspectRatio]} ${styles[tone]} ${className}`}
       role="img"
       aria-label={label}
     >

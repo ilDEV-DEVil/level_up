@@ -65,32 +65,7 @@
 }
 
 .secondaryCta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: $space-md $space-lg;
-  background-color: transparent;
-  color: $color-accent;
-  border: 2px solid $color-accent;
-  border-radius: $radius-md;
-  font-family: $font-pixel;
-  font-weight: 400;
   font-size: 0.75rem;
-  line-height: 1.5;
-  letter-spacing: 0.5px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all $transition-base;
-
-  &:hover {
-    background-color: $color-accent;
-    color: $color-white;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $color-accent;
-    outline-offset: 2px;
-  }
 
   @media (max-width: $bp-tablet - 1px) {
     width: 100%;

@@ -38,9 +38,7 @@
 
   h4 {
     margin: 0 0 $space-sm 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: $color-black;
+    color: inherit;
   }
 
   ul {
@@ -53,13 +51,13 @@
 .feature {
   margin-bottom: $space-sm;
   padding-bottom: $space-sm;
-  border-bottom: 1px solid $color-grey-light;
+  border-bottom: 1px solid rgba($color-grey, 0.4);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: $space-sm;
   font-size: 0.95rem;
-  color: $color-black;
+  color: inherit;
 
   &:last-child {
     border-bottom: none;
@@ -85,7 +83,7 @@
 .footer {
   margin-top: auto;
   padding-top: $space-md;
-  border-top: 1px solid $color-grey-light;
+  border-top: 1px solid rgba($color-grey, 0.4);
 }
 
 .price {

@@ -37,19 +37,19 @@ export default function DemoChapter() {
 
       <PlaceholderImage
         label={DEMO_CONTENT.chapter.ambientationDescription}
-        aspectRatio="16-9"
+        aspectRatio="wide"
         tone="dark"
         className={styles.ambience}
       />
 
-      <div className={styles.dialogue}>
+      <div className={`nes-container is-dark ${styles.dialogue}`}>
         <p className={styles.character}>{currentDialogue?.character}</p>
         <p className={styles.text}>{currentDialogue?.dialogue}</p>
       </div>
 
       <button
         onClick={handleNextDialogue}
-        className={styles.nextButton}
+        className={`nes-btn is-primary ${styles.nextButton}`}
         type="button"
       >
         {hasNextDialogue ? 'Avanti →' : 'Vedi le scelte →'}

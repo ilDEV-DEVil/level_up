@@ -1,66 +1,21 @@
 @use '../../styles/tokens' as *;
-@use '../../styles/mixins' as *;
 
 .button {
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.ghost {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: $space-sm;
-  padding: $space-md $space-lg;
+  color: $color-accent;
+  text-decoration: underline;
   font-family: $font-pixel;
-  font-weight: 400;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  letter-spacing: 0.5px;
-  border-radius: $radius-md;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all $transition-base;
-  white-space: nowrap;
+  font-size: 0.7rem;
+  padding: $space-sm;
+  background: none;
 
-  &:focus-visible {
-    @include focus-outline;
-  }
-
-  &.primary {
-    background-color: $color-accent;
-    color: $color-white;
-
-    &:hover {
-      background-color: darken($color-accent, 10%);
-    }
-
-    &:active {
-      transform: scale(0.98);
-    }
-  }
-
-  &.secondary {
-    background-color: transparent;
-    color: $color-accent;
-    border: 2px solid $color-accent;
-
-    &:hover {
-      background-color: $color-accent;
-      color: $color-white;
-    }
-
-    &:active {
-      transform: scale(0.98);
-    }
-  }
-
-  &.ghost {
-    background-color: transparent;
-    color: $color-accent;
-    text-decoration: underline;
-
-    &:hover {
-      opacity: 0.8;
-    }
-
-    &:active {
-      transform: scale(0.98);
-    }
+  &:hover {
+    opacity: 0.8;
   }
 }

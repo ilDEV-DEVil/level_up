@@ -21,7 +21,7 @@ export default function Hero() {
                 label="Richiedi informazioni"
                 variant="primary"
               />
-              <Link to="/demo" className={styles.secondaryCta}>
+              <Link to="/demo" className={`nes-btn ${styles.secondaryCta}`}>
                 Prova la demo
               </Link>
             </div>
@@ -30,7 +30,7 @@ export default function Hero() {
           <div className={styles.visual}>
             <PlaceholderImage
               label="Avventura pixel art — Screenshot di esempio"
-              aspectRatio="16-9"
+              aspectRatio="wide"
               tone="dark"
             />
           </div>

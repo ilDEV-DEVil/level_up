@@ -17,13 +17,13 @@ export default function ExperiencePreview() {
         <div className={styles.preview}>
           <PlaceholderImage
             label="Ambientazione pixel art, personaggio in primo piano, box dialogo in basso (stile caso Nizar)"
-            aspectRatio="16-9"
+            aspectRatio="wide"
             tone="dark"
           />
         </div>
 
         <div className={styles.cta}>
-          <Link to="/demo" className={styles.ctaLink}>
+          <Link to="/demo" className={`nes-btn is-primary ${styles.ctaLink}`}>
             Prova la demo completa →
           </Link>
         </div>

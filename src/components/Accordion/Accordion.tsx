@@ -48,7 +48,7 @@ function AccordionItem({
   return (
     <div className={styles.item}>
       <button
-        className={styles.trigger}
+        className={`nes-btn ${isOpen ? 'is-primary' : ''} ${styles.trigger}`}
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={`content-${id}`}
@@ -69,7 +69,9 @@ function AccordionItem({
         role="region"
         aria-labelledby={`trigger-${id}`}
       >
-        <div className={styles.inner}>{content}</div>
+        <div className={`nes-container is-rounded ${styles.inner}`}>
+          {content}
+        </div>
       </div>
     </div>
   );

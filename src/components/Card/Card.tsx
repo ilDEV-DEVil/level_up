@@ -20,12 +20,28 @@ export default function Card({
   className = '',
   children,
 }: CardProps) {
+  const isDark = variant === 'featured';
+  // "with-title" ha senso solo quando c'è altro contenuto da "incorniciare";
+  // con solo un titolo (es. Occasioni) il titolo resta semplicemente centrato nel box.
+  const hasBody = Boolean(description || content || children || footer);
+
+  const nesClasses = [
+    'nes-container',
+    isDark ? 'is-dark' : '',
+    hasBody ? 'with-title' : 'is-centered',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div className={`${styles.card} ${styles[variant]} ${className}`}>
-      <div className={styles.header}>
-        <h3>{title}</h3>
-        {description && <p className={styles.description}>{description}</p>}
-      </div>
+    <div className={`${nesClasses} ${styles.card} ${className}`}>
+      {hasBody ? (
+        <p className="title">{title}</p>
+      ) : (
+        <p className={styles.standaloneTitle}>{title}</p>
+      )}
+
+      {description && <p className={styles.description}>{description}</p>}
 
       {content && <div className={styles.content}>{content}</div>}
 

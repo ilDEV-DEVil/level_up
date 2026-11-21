@@ -1,49 +1,23 @@
 @use '../../styles/tokens' as *;
-@use '../../styles/mixins' as *;
 
 .card {
-  background-color: $color-white;
-  border: 1px solid $color-grey-light;
-  border-radius: $radius-md;
-  padding: $space-lg;
-  transition: all $transition-base;
   display: flex;
   flex-direction: column;
   height: 100%;
-
-  @include reduced-motion {
-    transition: none;
-  }
-
-  &:hover {
-    border-color: $color-accent;
-    box-shadow: $shadow-md;
-  }
-
-  &.featured {
-    border-color: $color-accent;
-    box-shadow: $shadow-lg;
-  }
-
-  &:focus-within {
-    box-shadow: $shadow-lg;
-  }
 }
 
-.header {
-  margin-bottom: $space-md;
-
-  h3 {
-    margin: 0 0 $space-xs 0;
-    font-size: 1.25rem;
-  }
+.standaloneTitle {
+  margin: 0;
+  font-family: $font-pixel;
+  font-size: 0.75rem;
+  line-height: 1.6;
 }
 
 .description {
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   color: $color-grey;
-  margin: 0;
-  line-height: 1.5;
+  margin: 0 0 $space-md 0;
+  line-height: 1.6;
 }
 
 .content {
@@ -59,5 +33,4 @@
 .footer {
   margin-top: auto;
   padding-top: $space-md;
-  border-top: 1px solid $color-grey-light;
 }

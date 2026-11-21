@@ -27,9 +27,9 @@ export default function DemoChoice({ onChoice }: DemoChoiceProps) {
           <button
             key={option.id}
             onClick={() => handleChoice(option.id)}
-            className={`${styles.option} ${
-              selectedId === option.id ? styles.selected : ''
-            }`}
+            className={`nes-btn ${
+              selectedId === option.id ? 'is-primary' : ''
+            } ${styles.option}`}
             type="button"
           >
             <span>{option.label}</span>
