@@ -74,19 +74,3 @@ $accent-dark: darken($color-accent, 15%);
   font-size: 0.75rem;
   line-height: 1.6;
 }
-
-// --- Rimuove il padding di default dei container NES.css ---
-// Lo spazio interno va gestito dai singoli componenti (vedi i rispettivi *.module.scss),
-// così ogni contesto (immagine a tutto campo, testo, ecc.) controlla il proprio respiro.
-.nes-container,
-.nes-container.is-rounded {
-  padding: 0;
-}
-
-// Senza il padding del container, il "tab" del titolo va riancorato:
-// originariamente padding-top 1.5rem + margin-top -1.8rem = -4.8px sopra il bordo.
-// margin-left riallinea il tab al padding orizzontale del contenuto sottostante (Card).
-.nes-container.with-title > .title {
-  margin-top: -0.3rem;
-  margin-left: $space-xl;
-}
