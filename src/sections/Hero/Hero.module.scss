@@ -19,6 +19,7 @@
 
 .text {
   flex: 1;
+  min-width: 0;
 }
 
 .payoff {
@@ -48,7 +49,9 @@
 
 .visual {
   flex: 1;
+  min-width: 0;
   padding: 0;
+  overflow: hidden;
 
   @media (max-width: $bp-tablet - 1px) {
     width: 100%;
