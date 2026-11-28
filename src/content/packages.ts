@@ -1,61 +1,77 @@
-import type { Package } from './types';
+import type { Package, PackageComparisonRow } from './types';
 
+// Info essenziali per pacchetto — nome, tagline breve, prezzo.
+// I dettagli di confronto vivono in PACKAGE_COMPARISON (stesso ordine).
 export const PACKAGES: Package[] = [
   {
     id: 'natale',
-    workingName: 'Pacchetto Natale (nome di lavoro)',
+    workingName: 'Natale',
     tagline: 'Trama natalizia predefinita',
-    description:
-      'Un\'avventura natalizia standard, con il festeggiato come protagonista. Personalizzazione dell\'avatar pixel art del festeggiato.',
-    features: [
-      { label: 'Trama natalizia predefinita', status: 'confirmed' },
-      { label: 'Avatar pixel art del festeggiato', status: 'confirmed' },
-      { label: 'Numero di personaggi', status: 'tbd' },
-      { label: 'Numero di capitoli', status: 'tbd' },
-      { label: 'Scelte multiple', status: 'tbd' },
-      { label: 'Video integrati', status: 'tbd' },
-      { label: 'Dispositivi supportati', status: 'tbd' },
-      { label: 'Revisioni incluse', status: 'tbd' },
-    ],
-    price: 'Prezzo su richiesta',
-    note: 'Modalità di personalizzazione e consultazione telefonica da precisare',
+    price: '49,99',
   },
   {
     id: 'personalizzato',
-    workingName: 'Pacchetto Personalizzato (nome di lavoro)',
-    tagline: 'Su misura per chi lo conosci bene',
-    description:
-      'Una storia completamente su misura con i tuoi dettagli. 3 personaggi e 3 capitoli, uno per personaggio, basati su aneddoti e passioni autentiche.',
-    features: [
-      { label: 'Storia completamente su misura', status: 'confirmed' },
-      { label: '3 personaggi', status: 'confirmed' },
-      { label: '3 capitoli (uno per personaggio)', status: 'confirmed' },
-      { label: 'Scelte multiple', status: 'confirmed' },
-      { label: 'No', status: 'confirmed' },
-      { label: 'Video integrati', status: 'tbd' },
-      { label: 'Desktop/PC', status: 'confirmed' },
-      { label: 'Revisioni (numero e termini)', status: 'tbd' },
-    ],
-    price: 'Prezzo su richiesta',
-    note: 'Produzione stimata circa 2 settimane (da confermare)',
+    workingName: 'Personalizzato',
+    tagline: 'Storia su misura',
+    price: '69,99',
   },
   {
     id: 'completo',
-    workingName: 'Pacchetto Completo (nome di lavoro)',
-    tagline: 'L\'avventura definitiva',
-    description:
-      'L\'esperienza più ricca e immersiva. Fino a 6 personaggi, scelte multiple che influenzano la trama, video reali integrati in ogni capitolo, fruibile su desktop e mobile.',
-    features: [
-      { label: 'Storia completamente su misura', status: 'confirmed' },
-      { label: 'Fino a 6 personaggi', status: 'confirmed' },
-      { label: 'Capitoli (uno per personaggio, fino a 6)', status: 'tbd' },
-      { label: 'Scelte multiple', status: 'confirmed' },
-      { label: 'Sì', status: 'confirmed' },
-      { label: 'Video reali in ogni capitolo', status: 'confirmed' },
-      { label: 'Desktop/PC e mobile', status: 'confirmed' },
-      { label: 'Revisioni (numero e termini)', status: 'tbd' },
+    workingName: 'Completo',
+    tagline: 'L\'avventura più ricca',
+    price: '79,99',
+  },
+];
+
+// Righe di confronto, fedeli alla tabella commerciale della spec (sezione 3).
+// L'ordine dei "values" corrisponde all'ordine di PACKAGES sopra.
+export const PACKAGE_COMPARISON: PackageComparisonRow[] = [
+  {
+    label: 'Trama',
+    values: [
+      { value: 'Natalizia predefinita', status: 'confirmed' },
+      { value: 'Su misura', status: 'confirmed' },
+      { value: 'Su misura', status: 'confirmed' },
     ],
-    price: 'Prezzo su richiesta',
-    note: 'Produzione stimata circa 2 settimane (da confermare)',
+  },
+  {
+    label: 'Personaggi',
+    values: [
+      { value: 'Da confermare', status: 'tbd' },
+      { value: '3', status: 'confirmed' },
+      { value: 'Fino a 6', status: 'confirmed' },
+    ],
+  },
+  {
+    label: 'Capitoli',
+    values: [
+      { value: 'Da confermare', status: 'tbd' },
+      { value: '3 (uno per personaggio)', status: 'confirmed' },
+      { value: 'Da confermare', status: 'tbd' },
+    ],
+  },
+  {
+    label: 'Scelte multiple',
+    values: [
+      { value: 'Da confermare', status: 'tbd' },
+      { value: 'No', status: 'confirmed' },
+      { value: 'Sì', status: 'confirmed' },
+    ],
+  },
+  {
+    label: 'Video integrati',
+    values: [
+      { value: 'Da confermare', status: 'tbd' },
+      { value: 'Da confermare', status: 'tbd' },
+      { value: 'Sì, in ogni capitolo', status: 'confirmed' },
+    ],
+  },
+  {
+    label: 'Dispositivi',
+    values: [
+      { value: 'Da confermare', status: 'tbd' },
+      { value: 'Desktop/PC', status: 'confirmed' },
+      { value: 'Desktop/PC e mobile', status: 'confirmed' },
+    ],
   },
 ];

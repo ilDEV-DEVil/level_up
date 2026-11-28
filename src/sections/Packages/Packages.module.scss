@@ -8,7 +8,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: $space-lg;
   margin-top: $space-xl;
 
@@ -22,68 +22,41 @@
   flex-direction: column;
 }
 
-.packageContent {
+.compareList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   flex: 1;
 }
 
-.packageDescription {
-  margin: 0 0 $space-md 0;
-  color: $color-grey;
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.features {
-  margin-bottom: $space-md;
-
-  h4 {
-    margin: 0 0 $space-sm 0;
-    color: inherit;
-  }
-
-  ul {
-    margin: 0;
-    padding-left: 0;
-    list-style: none;
-  }
-}
-
-.feature {
-  margin-bottom: $space-sm;
-  padding-bottom: $space-sm;
-  border-bottom: 1px solid rgba($color-grey, 0.4);
+.compareRow {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: $space-sm;
-  font-size: 0.95rem;
-  color: inherit;
+  padding: $space-xs 0;
+  border-bottom: 1px solid rgba($color-grey, 0.25);
+  font-size: 0.8rem;
 
   &:last-child {
     border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  span {
-    flex: 1;
   }
 }
 
-.note {
-  margin: $space-md 0 0 0;
-  padding: $space-sm;
-  background-color: rgba($color-accent, 0.05);
-  border-left: 2px solid $color-accent;
-  font-size: 0.85rem;
+.compareLabel {
   color: $color-grey;
-  line-height: 1.5;
+  font-family: $font-label;
+  flex-shrink: 0;
 }
 
-.footer {
-  margin-top: auto;
-  padding-top: $space-md;
-  border-top: 1px solid rgba($color-grey, 0.4);
+.compareValue {
+  text-align: right;
+  color: inherit;
+
+  &.tbd {
+    font-style: italic;
+    opacity: 0.6;
+  }
 }
 
 .price {
@@ -91,5 +64,12 @@
   font-size: 1.25rem;
   font-weight: 700;
   color: $color-accent;
+  text-align: center;
+}
+
+.caption {
+  margin: $space-lg 0 0 0;
+  font-size: 0.8rem;
+  color: $color-grey;
   text-align: center;
 }

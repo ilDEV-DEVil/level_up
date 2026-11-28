@@ -1,9 +1,8 @@
 import { COPY } from '../../content/copy';
-import { PACKAGES } from '../../content/packages';
+import { PACKAGES, PACKAGE_COMPARISON } from '../../content/packages';
 import Container from '../../components/Container/Container';
 import SectionHeading from '../../components/SectionHeading/SectionHeading';
 import Card from '../../components/Card/Card';
-import Badge from '../../components/Badge/Badge';
 import styles from './Packages.module.scss';
 
 export default function Packages() {
@@ -16,7 +15,7 @@ export default function Packages() {
         />
 
         <div className={styles.grid}>
-          {PACKAGES.map((pkg) => (
+          {PACKAGES.map((pkg, pkgIndex) => (
             <Card
               key={pkg.id}
               title={pkg.workingName}
@@ -25,30 +24,30 @@ export default function Packages() {
               className={styles.card}
               footer={<div className={styles.price}>{pkg.price}</div>}
             >
-              <div className={styles.packageContent}>
-                <p className={styles.packageDescription}>{pkg.description}</p>
-
-                <div className={styles.features}>
-                  <h4>Caratteristiche:</h4>
-                  <ul>
-                    {pkg.features.map((feature, index) => (
-                      <li key={index} className={styles.feature}>
-                        <span>{feature.label}</span>
-                        {feature.status === 'tbd' && (
-                          <Badge label="Da confermare" type="tbd" />
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {pkg.note && (
-                  <p className={styles.note}>{pkg.note}</p>
-                )}
-              </div>
+              <ul className={styles.compareList}>
+                {PACKAGE_COMPARISON.map((row) => {
+                  const cell = row.values[pkgIndex];
+                  return (
+                    <li key={row.label} className={styles.compareRow}>
+                      <span className={styles.compareLabel}>{row.label}</span>
+                      <span
+                        className={`${styles.compareValue} ${
+                          cell.status === 'tbd' ? styles.tbd : ''
+                        }`}
+                      >
+                        {cell.value}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
             </Card>
           ))}
         </div>
+
+        <p className={styles.caption}>
+          Nomi dei pacchetti e prezzi sono indicativi, in attesa di conferma definitiva.
+        </p>
       </Container>
     </section>
   );

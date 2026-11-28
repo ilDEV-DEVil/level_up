@@ -1,16 +1,19 @@
-export interface PackageFeature {
-  label: string;
-  status: 'confirmed' | 'tbd';
-}
-
 export interface Package {
   id: string;
   workingName: string;
   tagline: string;
-  description: string;
-  features: PackageFeature[];
   price: string;
-  note?: string;
+}
+
+export interface PackageValue {
+  value: string;
+  status: 'confirmed' | 'tbd';
+}
+
+export interface PackageComparisonRow {
+  label: string;
+  // Un valore per pacchetto, nello stesso ordine di PACKAGES
+  values: PackageValue[];
 }
 
 export interface Occasion {
