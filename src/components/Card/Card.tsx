@@ -33,21 +33,27 @@ export default function Card({
     .filter(Boolean)
     .join(' ');
 
+  if (!hasBody) {
+    return (
+      <div className={`${nesClasses} ${styles.card} ${className}`}>
+        <p className={styles.standaloneTitle}>{title}</p>
+      </div>
+    );
+  }
+
   return (
     <div className={`${nesClasses} ${styles.card} ${className}`}>
-      {hasBody ? (
-        <p className="title">{title}</p>
-      ) : (
-        <p className={styles.standaloneTitle}>{title}</p>
-      )}
+      <p className="title">{title}</p>
 
-      {description && <p className={styles.description}>{description}</p>}
+      <div className={styles.cardBody}>
+        {description && <p className={styles.description}>{description}</p>}
 
-      {content && <div className={styles.content}>{content}</div>}
+        {content && <div className={styles.content}>{content}</div>}
 
-      {children && <div className={styles.body}>{children}</div>}
+        {children && <div className={styles.body}>{children}</div>}
 
-      {footer && <div className={styles.footer}>{footer}</div>}
+        {footer && <div className={styles.footer}>{footer}</div>}
+      </div>
     </div>
   );
 }

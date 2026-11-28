@@ -2,7 +2,7 @@
 @use '../../styles/breakpoints' as *;
 
 .hero {
-  padding: $space-2xl $space-lg;
+  padding: $space-2xl $space-lg 4rem;
   background-color: $color-white;
 }
 
@@ -48,6 +48,7 @@
 
 .visual {
   flex: 1;
+  padding: 0;
 
   @media (max-width: $bp-tablet - 1px) {
     width: 100%;

@@ -8,9 +8,17 @@
 
 .standaloneTitle {
   margin: 0;
+  padding: $space-lg $space-xl;
   font-family: $font-pixel;
   font-size: 0.75rem;
   line-height: 1.6;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: $space-lg $space-xl;
 }
 
 .description {
