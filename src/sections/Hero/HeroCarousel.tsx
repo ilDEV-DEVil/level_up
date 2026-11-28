@@ -1,9 +1,10 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, A11y } from 'swiper/modules';
+import { Navigation, Pagination, Autoplay, A11y } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import heroImage from '../../assets/hero.png';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import styles from './HeroCarousel.module.scss';
 
 // Slide reale (hero.png) + slide placeholder in attesa di altri screenshot autentici
@@ -13,12 +14,19 @@ const PLACEHOLDER_SLIDES = [
 ];
 
 export default function HeroCarousel() {
+  const prefersReducedMotion = usePrefersReducedMotion();
+
   return (
     <Swiper
-      modules={[Navigation, Pagination, A11y]}
+      modules={[Navigation, Pagination, Autoplay, A11y]}
       navigation
       pagination={{ clickable: true }}
       loop
+      autoplay={
+        prefersReducedMotion
+          ? false
+          : { delay: 4000, disableOnInteraction: false }
+      }
       className={styles.swiper}
     >
       <SwiperSlide>

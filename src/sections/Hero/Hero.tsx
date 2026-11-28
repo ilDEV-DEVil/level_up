@@ -27,7 +27,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className={`nes-container ${styles.visual}`}>
+          <div className={styles.visual}>
             <HeroCarousel />
           </div>
         </div>
