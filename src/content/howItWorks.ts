@@ -16,15 +16,8 @@ export const HOW_IT_WORKS: HowItWorksStep[] = [
       'Ci incontriamo al telefono per approfondire. Parliamo di passioni, inside jokes, ricordi e il tono desiderato per la storia.',
   },
   {
-    id: 'creazione',
-    order: 3,
-    title: 'Creazione',
-    description:
-      'Dopo la chiamata, prepariamo un preventivo con storia, prezzo e data di consegna. Se approvato, iniziamo la produzione.',
-  },
-  {
     id: 'consegna',
-    order: 4,
+    order: 3,
     title: 'Consegna',
     description:
       'L\'avventura è pronta! Ti inviamo via email un link e un QR code da condividere con il festeggiato.',
