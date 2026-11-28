@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { COPY } from '../../content/copy';
 import Container from '../../components/Container/Container';
 import WhatsAppButton from '../../components/WhatsAppButton/WhatsAppButton';
-import heroImage from '../../assets/hero.png';
+import HeroCarousel from './HeroCarousel';
 import styles from './Hero.module.scss';
 
 export default function Hero() {
@@ -28,7 +28,7 @@ export default function Hero() {
           </div>
 
           <div className={`nes-container ${styles.visual}`}>
-            <img src={heroImage} alt="LEVEL UP! - Avventura pixel art" className={styles.image} />
+            <HeroCarousel />
           </div>
         </div>
       </Container>
