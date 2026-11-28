@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { COPY } from '../../content/copy';
 import Container from '../../components/Container/Container';
 import WhatsAppButton from '../../components/WhatsAppButton/WhatsAppButton';
-import PlaceholderImage from '../../components/PlaceholderImage/PlaceholderImage';
+import heroImage from '../../assets/hero.png';
 import styles from './Hero.module.scss';
 
 export default function Hero() {
@@ -27,12 +27,8 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className={styles.visual}>
-            <PlaceholderImage
-              label="Avventura pixel art — Screenshot di esempio"
-              aspectRatio="wide"
-              tone="dark"
-            />
+          <div className={`nes-container ${styles.visual}`}>
+            <img src={heroImage} alt="LEVEL UP! - Avventura pixel art" className={styles.image} />
           </div>
         </div>
       </Container>
