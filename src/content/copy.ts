@@ -22,12 +22,12 @@ export const COPY = {
   // Come funziona
   howItWorksTitle: 'Come funziona',
   howItWorksDescription:
-    'Da un semplice messaggio WhatsApp a un\'avventura consegnata via email con link e QR code.',
+    'Da un semplice modulo online a un\'avventura consegnata via email con link e QR code.',
 
   // Anteprima dell'esperienza
   previewTitle: 'Anteprima dell\'esperienza',
   previewDescription:
-    'Scopri come è strutturata un\'avventura LEVEL UP! Questo è uno screenshot del progetto realizzato per Nizar, "L\'Enigma Esterrefante delle Calzature Perdute": una commedia basata su abitudini, battute, amici e passioni.',
+    'Scopri come è strutturata un\'avventura LEVEL UP! La demo mostra un paio di capitoli della trama natalizia predefinita del Pacchetto 1.',
 
   // Pacchetti
   packagesTitle: 'I nostri pacchetti',
@@ -58,7 +58,7 @@ export const COPY = {
 
   // Footer
   footerCTA: 'Pronto a creare un\'avventura indimenticabile?',
-  footerCTASecondary: 'Contattaci via WhatsApp',
+  footerCTASecondary: 'Richiedi informazioni',
   footerCopyright: '© 2026 LEVEL UP! Tutti i diritti riservati.',
   footerTerms: 'Termini di servizio',
   footerTermsPlaceholder: '[Disponibili a breve]',

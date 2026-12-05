@@ -1,10 +1,9 @@
-import { getWhatsAppUrl } from '../../content/nav';
-import styles from './WhatsAppButton.module.scss';
+import { TYPEFORM_URL } from '../../content/nav';
+import styles from './CtaButton.module.scss';
 
-interface WhatsAppButtonProps {
+interface CtaButtonProps {
   label?: string;
   variant?: 'primary' | 'secondary' | 'ghost';
-  message?: string;
   className?: string;
 }
 
@@ -14,17 +13,14 @@ const NES_CLASS_BY_VARIANT: Record<string, string> = {
   ghost: '',
 };
 
-export default function WhatsAppButton({
-  label = 'Contattaci su WhatsApp',
+export default function CtaButton({
+  label = 'Richiedi informazioni',
   variant = 'primary',
-  message,
   className = '',
-}: WhatsAppButtonProps) {
-  const url = getWhatsAppUrl(message);
-
+}: CtaButtonProps) {
   return (
     <a
-      href={url}
+      href={TYPEFORM_URL}
       target="_blank"
       rel="noopener noreferrer"
       className={`${styles.button} ${NES_CLASS_BY_VARIANT[variant]} ${

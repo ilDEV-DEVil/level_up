@@ -20,6 +20,7 @@ export interface Occasion {
   id: string;
   label: string;
   icon?: string;
+  image?: string;
 }
 
 export interface FaqItem {
@@ -44,4 +45,11 @@ export interface DemoContentStep {
   id: string;
   character?: string;
   dialogue: string;
+}
+
+export interface DemoChapterContent {
+  id: string;
+  title: string;
+  ambientationDescription: string;
+  dialogueSteps: DemoContentStep[];
 }

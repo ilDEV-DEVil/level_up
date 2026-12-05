@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { COPY } from '../../content/copy';
 import Container from '../../components/Container/Container';
-import WhatsAppButton from '../../components/WhatsAppButton/WhatsAppButton';
+import CtaButton from '../../components/CtaButton/CtaButton';
 import HeroCarousel from './HeroCarousel';
 import styles from './Hero.module.scss';
 
@@ -17,7 +17,7 @@ export default function Hero() {
             <p className={styles.subtitle}>{COPY.heroSubtitle}</p>
 
             <div className={styles.cta}>
-              <WhatsAppButton
+              <CtaButton
                 label="Richiedi informazioni"
                 variant="primary"
               />

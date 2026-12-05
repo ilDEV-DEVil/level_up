@@ -6,7 +6,9 @@ interface CardProps {
   description?: string;
   content?: React.ReactNode;
   footer?: React.ReactNode;
-  variant?: 'default' | 'featured';
+  variant?: 'default' | 'featured' | 'accent';
+  image?: string;
+  imageAlt?: string;
   className?: string;
   children?: React.ReactNode;
 }
@@ -17,17 +19,19 @@ export default function Card({
   content,
   footer,
   variant = 'default',
+  image,
+  imageAlt = '',
   className = '',
   children,
 }: CardProps) {
-  const isDark = variant === 'featured';
   // "with-title" ha senso solo quando c'è altro contenuto da "incorniciare";
-  // con solo un titolo (es. Occasioni) il titolo resta semplicemente centrato nel box.
-  const hasBody = Boolean(description || content || children || footer);
+  // con solo un titolo (es. Occasioni senza immagine) il titolo resta centrato nel box.
+  const hasBody = Boolean(description || content || children || footer || image);
 
   const nesClasses = [
     'nes-container',
-    isDark ? 'is-dark' : '',
+    variant === 'featured' ? 'is-dark' : '',
+    variant === 'accent' ? 'is-accent' : '',
     hasBody ? 'with-title' : 'is-centered',
   ]
     .filter(Boolean)
@@ -36,12 +40,22 @@ export default function Card({
   return (
     <div className={`${nesClasses} ${styles.card} ${className}`}>
       {hasBody ? (
-        <p className="title">{title}</p>
+        <p className={`title ${image ? styles.titleWithImage : ''}`}>{title}</p>
       ) : (
         <p className={styles.standaloneTitle}>{title}</p>
       )}
 
-      {description && <p className={styles.description}>{description}</p>}
+      {image && <img src={image} alt={imageAlt} className={styles.image} />}
+
+      {description && (
+        <p
+          className={`${styles.description} ${
+            variant === 'default' ? '' : styles.descriptionOnColor
+          }`}
+        >
+          {description}
+        </p>
+      )}
 
       {content && <div className={styles.content}>{content}</div>}
 

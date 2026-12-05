@@ -20,16 +20,30 @@ export default function Packages() {
               key={pkg.id}
               title={pkg.workingName}
               description={pkg.tagline}
-              variant={pkg.id === 'completo' ? 'featured' : 'default'}
+              variant={pkg.id === 'completo' ? 'accent' : 'default'}
               className={styles.card}
-              footer={<div className={styles.price}>{pkg.price}</div>}
+              footer={
+                <div
+                  className={`${styles.price} ${
+                    pkg.id === 'completo' ? styles.priceOnAccent : ''
+                  }`}
+                >
+                  {pkg.price}
+                </div>
+              }
             >
               <ul className={styles.compareList}>
                 {PACKAGE_COMPARISON.map((row) => {
                   const cell = row.values[pkgIndex];
                   return (
                     <li key={row.label} className={styles.compareRow}>
-                      <span className={styles.compareLabel}>{row.label}</span>
+                      <span
+                        className={`${styles.compareLabel} ${
+                          pkg.id === 'completo' ? styles.labelOnAccent : ''
+                        }`}
+                      >
+                        {row.label}
+                      </span>
                       <span
                         className={`${styles.compareValue} ${
                           cell.status === 'tbd' ? styles.tbd : ''

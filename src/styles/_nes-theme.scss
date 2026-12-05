@@ -47,6 +47,18 @@ $accent-dark: darken($color-accent, 15%);
   background-color: $color-black;
 }
 
+// --- Container arancione (es. card Occasioni con immagine, pacchetto Completo) ---
+// Testo nero per leggibilità sull'arancione (il bianco ha contrasto insufficiente)
+.nes-container.is-accent {
+  color: $color-black;
+  background-color: $color-accent;
+}
+
+.nes-container.is-accent.with-title > .title {
+  color: $color-black;
+  background-color: $color-accent;
+}
+
 // --- Badge "Da confermare" / etichette → arancione invece del blu ---
 .nes-badge span.is-primary:first-child {
   background-color: $color-accent;

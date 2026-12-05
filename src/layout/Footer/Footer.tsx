@@ -1,5 +1,5 @@
 import { COPY } from '../../content/copy';
-import WhatsAppButton from '../../components/WhatsAppButton/WhatsAppButton';
+import CtaButton from '../../components/CtaButton/CtaButton';
 import Container from '../../components/Container/Container';
 import styles from './Footer.module.scss';
 
@@ -10,7 +10,7 @@ export default function Footer() {
         <div className={styles.content}>
           <div className={styles.cta}>
             <h3>{COPY.footerCTA}</h3>
-            <WhatsAppButton
+            <CtaButton
               label={COPY.footerCTASecondary}
               variant="primary"
             />

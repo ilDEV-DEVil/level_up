@@ -19,6 +19,9 @@ export default function Occasions() {
             <Card
               key={occasion.id}
               title={occasion.label}
+              image={occasion.image}
+              imageAlt={occasion.label}
+              variant={occasion.image ? 'accent' : 'default'}
               className={styles.card}
             />
           ))}

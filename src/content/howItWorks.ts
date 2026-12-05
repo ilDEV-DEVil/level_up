@@ -6,7 +6,7 @@ export const HOW_IT_WORKS: HowItWorksStep[] = [
     order: 1,
     title: 'Contatto',
     description:
-      'Scrivi a noi via WhatsApp. Raccontaci brevemente per chi è l\'avventura e cosa la renderebbe speciale.',
+      'Compila il modulo online. Raccontaci brevemente per chi è l\'avventura e cosa la renderebbe speciale.',
   },
   {
     id: 'chiamata',

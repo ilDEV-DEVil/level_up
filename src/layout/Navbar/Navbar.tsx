@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { NAV_LINKS } from '../../content/nav';
-import WhatsAppButton from '../../components/WhatsAppButton/WhatsAppButton';
+import CtaButton from '../../components/CtaButton/CtaButton';
 import styles from './Navbar.module.scss';
 
 export default function Navbar() {
@@ -38,8 +38,8 @@ export default function Navbar() {
           </ul>
 
           <div className={styles.cta}>
-            <WhatsAppButton
-              label="WhatsApp"
+            <CtaButton
+              label="Richiedi informazioni"
               variant="primary"
               className={styles.ctaButton}
             />

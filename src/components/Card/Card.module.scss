@@ -13,11 +13,35 @@
   line-height: 1.6;
 }
 
+.titleWithImage {
+  // Altezza fissa sufficiente per titoli su 1-3 righe (font pixel 0.75rem, line-height 1.6):
+  // così l'immagine sottostante parte sempre dalla stessa posizione in ogni card,
+  // indipendentemente da quante righe occupa la caption.
+  min-height: 3.6rem;
+  box-sizing: border-box;
+}
+
+.image {
+  // 2rem = padding orizzontale nativa di .nes-container (non un nostro token):
+  // il margine negativo fa combaciare l'immagine con i bordi della card.
+  width: calc(100% + 4rem);
+  height: auto;
+  display: block;
+  margin: $space-sm -2rem $space-md;
+  max-width: none;
+}
+
 .description {
   font-size: 0.8rem;
   color: $color-grey;
   margin: 0 0 $space-md 0;
   line-height: 1.6;
+
+  // Su varianti colorate (featured/accent) eredita il colore testo del container
+  // invece del grigio fisso, pensato per lo sfondo bianco di default.
+  &.descriptionOnColor {
+    color: inherit;
+  }
 }
 
 .content {

@@ -16,7 +16,7 @@ export default function ExperiencePreview() {
 
         <div className={styles.preview}>
           <PlaceholderImage
-            label="Ambientazione pixel art, personaggio in primo piano, box dialogo in basso (stile caso Nizar)"
+            label="Ambientazione natalizia pixel art, personaggio in primo piano, box dialogo in basso"
             aspectRatio="wide"
             tone="dark"
           />
