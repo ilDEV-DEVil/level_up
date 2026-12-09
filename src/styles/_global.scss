@@ -6,7 +6,9 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  // overflow-x: clip invece di hidden — hidden rompe position: sticky
+  // sui discendenti diretti (es. Navbar) in alcuni browser (es. Safari)
+  overflow-x: clip;
 }
 
 body {
@@ -14,7 +16,7 @@ body {
   color: $color-black;
   font-family: $font-body;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 // Headings — font pixellato (Press Start 2P), dimensioni e line-height adattati
