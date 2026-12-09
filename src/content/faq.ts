@@ -8,13 +8,13 @@ export const FAQ: FaqItem[] = [
     id: 'cosa-ricevo',
     question: 'Cosa ricevo esattamente?',
     answer:
-      'Ricevi via email un link privato e un QR code per accedere all\'avventura online. L\'avventura è ospitata e accessibile da qualsiasi dispositivo (compatibilità per dispositivo dipende dal pacchetto scelto).',
+      'Ricevi via email un link e un QR code (dipende dal pacchetto scelto) per accedere all\'avventura online. L\'avventura è ospitata e accessibile da qualsiasi dispositivo (compatibilità per dispositivo dipende dal pacchetto scelto).',
   },
   {
     id: 'competenze-necessarie',
     question: 'Serve saper scrivere una sceneggiatura? Devo avere competenze tecniche?',
     answer:
-      'No, non serve alcuna competenza tecnica o di scrittura. Durante la chiamata conoscitiva, racconti semplicemente la persona e i dettagli che la caratterizzano. Noi creiamo la storia per te.',
+      'No, non serve alcuna competenza tecnica o di scrittura. Durante la chiamata conoscitiva, racconti semplicemente la persona e i dettagli che la caratterizzano. Creeremo la storia insieme.',
   },
   {
     id: 'formato',
