@@ -30,9 +30,9 @@ export default function Navbar() {
           <ul className={styles.links}>
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} onClick={() => setIsMenuOpen(false)}>
+                <Link to={`/${link.href}`} onClick={() => setIsMenuOpen(false)}>
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
