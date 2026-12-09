@@ -7,19 +7,19 @@ export const PACKAGES: Package[] = [
     id: 'natale',
     workingName: 'Natale',
     tagline: 'Trama natalizia predefinita',
-    price: '49,99',
+    price: '',
   },
   {
     id: 'personalizzato',
     workingName: 'Personalizzato',
     tagline: 'Storia su misura',
-    price: '69,99',
+    price: '',
   },
   {
     id: 'completo',
     workingName: 'Completo',
     tagline: 'L\'avventura più ricca',
-    price: '79,99',
+    price: '',
   },
 ];
 
@@ -37,7 +37,7 @@ export const PACKAGE_COMPARISON: PackageComparisonRow[] = [
   {
     label: 'Personaggi',
     values: [
-      { value: 'Da confermare', status: 'tbd' },
+      { value: '1', status: 'confirmed' },
       { value: '3', status: 'confirmed' },
       { value: 'Fino a 6', status: 'confirmed' },
     ],
@@ -45,15 +45,15 @@ export const PACKAGE_COMPARISON: PackageComparisonRow[] = [
   {
     label: 'Capitoli',
     values: [
-      { value: 'Da confermare', status: 'tbd' },
+      { value: 'predefiniti', status: 'confirmed' },
       { value: '3 (uno per personaggio)', status: 'confirmed' },
-      { value: 'Da confermare', status: 'tbd' },
+      { value: '6 (uno per personaggio)', status: 'confirmed' },
     ],
   },
   {
     label: 'Scelte multiple',
     values: [
-      { value: 'Da confermare', status: 'tbd' },
+      { value: 'Sì', status: 'confirmed' },
       { value: 'No', status: 'confirmed' },
       { value: 'Sì', status: 'confirmed' },
     ],
@@ -61,15 +61,15 @@ export const PACKAGE_COMPARISON: PackageComparisonRow[] = [
   {
     label: 'Video integrati',
     values: [
-      { value: 'Da confermare', status: 'tbd' },
-      { value: 'Da confermare', status: 'tbd' },
+      { value: 'No', status: 'confirmed' },
+      { value: 'No', status: 'confirmed' },
       { value: 'Sì, in ogni capitolo', status: 'confirmed' },
     ],
   },
   {
     label: 'Dispositivi',
     values: [
-      { value: 'Da confermare', status: 'tbd' },
+      { value: 'Desktop/PC e mobile', status: 'confirmed' },
       { value: 'Desktop/PC', status: 'confirmed' },
       { value: 'Desktop/PC e mobile', status: 'confirmed' },
     ],

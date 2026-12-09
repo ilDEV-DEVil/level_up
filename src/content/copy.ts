@@ -41,7 +41,7 @@ export const COPY = {
   // Valore della chiamata
   callValueTitle: 'Il valore della chiamata conoscitiva',
   callValueDescription:
-    'La personalizzazione non è un processo automatico. Prima del pagamento, ci incontriamo per telefono per comprendere davvero la persona, le sue passioni, i suoi gusti e le storie che la caratterizzano. Durante la chiamata approfondiremo:',
+    'La personalizzazione non è un processo automatico. Faremo una videochiamata per comprendere davvero la persona, le sue passioni, i suoi gusti e le storie che la caratterizzano. Durante la chiamata approfondiremo:',
   callValuePoints: [
     'Carattere, passioni, abitudini e particolarità',
     'Partecipanti, rapporti e ricordi condivisi',
@@ -51,7 +51,7 @@ export const COPY = {
     'Argomenti da evitare',
   ],
   callValueClosing:
-    'Non devi scrivere una sceneggiatura. Noi creiamo la storia per te, ascoltando attentamente. È cura artigianale, non un generatore automatico.',
+    'Non devi scrivere una sceneggiatura, la creeremo insieme, ascoltandoti attentamente. È cura artigianale, non un generatore automatico.',
 
   // FAQ
   faqTitle: 'Domande frequenti',

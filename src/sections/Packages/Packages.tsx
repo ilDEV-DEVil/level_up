@@ -60,7 +60,6 @@ export default function Packages() {
         </div>
 
         <p className={styles.caption}>
-          Nomi dei pacchetti e prezzi sono indicativi, in attesa di conferma definitiva.
         </p>
       </Container>
     </section>
