@@ -17,6 +17,19 @@
   overflow: hidden;
   border-radius: $radius-lg;
   background-color: $color-black;
+
+  // Full-bleed su mobile: annulla il padding orizzontale di .demo
+  // ($space-lg) per toccare i bordi dello schermo, più vicino al
+  // prodotto finale. Larghezza esplicita (non "auto"): .stage è un
+  // flex item di .sceneWrapper, e "auto" + margini negativi non si
+  // espande in modo affidabile come nel flusso normale (stessa
+  // causa del bug visto sul carosello Hero).
+  @media (max-width: $bp-tablet - 1px) {
+    width: calc(100% + #{$space-lg * 2});
+    margin-left: $space-lg * -1;
+    margin-right: $space-lg * -1;
+    border-radius: 0;
+  }
 }
 
 .ambience {
