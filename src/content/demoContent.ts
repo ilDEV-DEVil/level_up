@@ -13,7 +13,7 @@ export const DEMO_CONTENT = {
   title: 'Missione Salva Natale',
   subtitle: 'Una straordinaria disavventura di {{protagonistName}}',
   disclaimer:
-    'Questa anteprima mostra il Prologo e il primo capitolo della trama natalizia predefinita (Pacchetto 1). Scelte multiple incluse; video non necessariamente incluso in tutti i pacchetti.',
+    'Questa anteprima mostra il Prologo e il primo capitolo della trama natalizia predefinita (Pacchetto 1). Scelte multiple incluse.',
 
   characters: {
     Protagonista: { name: '{{protagonistName}}', image: protagonistaImage },
