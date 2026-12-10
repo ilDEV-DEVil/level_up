@@ -18,7 +18,7 @@ export default function Hero() {
 
             <div className={styles.cta}>
               <CtaButton
-                label="Richiedi informazioni"
+                label="Crea la tua avventura"
                 variant="primary"
               />
               <Link to="/demo" className={`nes-btn ${styles.secondaryCta}`}>

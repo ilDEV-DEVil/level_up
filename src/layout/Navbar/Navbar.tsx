@@ -39,7 +39,7 @@ export default function Navbar() {
 
           <div className={styles.cta}>
             <CtaButton
-              label="Richiedi informazioni"
+              label="Crea la tua avventura"
               variant="primary"
               className={styles.ctaButton}
             />

@@ -58,7 +58,7 @@ export const COPY = {
 
   // Footer
   footerCTA: 'Pronto a creare un\'avventura indimenticabile?',
-  footerCTASecondary: 'Richiedi informazioni',
+  footerCTASecondary: 'Crea la tua avventura',
   footerCopyright: '© 2026 LEVEL UP! Tutti i diritti riservati.',
   footerTerms: 'Termini di servizio',
   footerTermsPlaceholder: '[Disponibili a breve]',

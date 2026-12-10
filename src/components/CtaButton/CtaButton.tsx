@@ -14,7 +14,7 @@ const NES_CLASS_BY_VARIANT: Record<string, string> = {
 };
 
 export default function CtaButton({
-  label = 'Richiedi informazioni',
+  label = 'Crea la tua avventura',
   variant = 'primary',
   className = '',
 }: CtaButtonProps) {
