@@ -21,6 +21,7 @@ export default function Packages() {
               title={pkg.workingName}
               description={pkg.tagline}
               variant={pkg.id === 'completo' ? 'accent' : 'default'}
+              neutralTitleBackground={pkg.id !== 'completo'}
               className={styles.card}
               footer={
                 <div

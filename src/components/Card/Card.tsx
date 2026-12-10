@@ -11,6 +11,10 @@ interface CardProps {
   imageAlt?: string;
   className?: string;
   children?: React.ReactNode;
+  // Forza lo sfondo del tab titolo sul grigio chiaro di sezione invece del
+  // bianco puro di default di nes.css (utile quando la card siede su uno
+  // sfondo che non è bianco puro).
+  neutralTitleBackground?: boolean;
 }
 
 export default function Card({
@@ -23,6 +27,7 @@ export default function Card({
   imageAlt = '',
   className = '',
   children,
+  neutralTitleBackground = false,
 }: CardProps) {
   // "with-title" ha senso solo quando c'è altro contenuto da "incorniciare";
   // con solo un titolo (es. Occasioni senza immagine) il titolo resta centrato nel box.
@@ -40,7 +45,13 @@ export default function Card({
   return (
     <div className={`${nesClasses} ${styles.card} ${className}`}>
       {hasBody ? (
-        <p className={`title ${image ? styles.titleWithImage : ''}`}>{title}</p>
+        <p
+          className={`title ${image ? styles.titleWithImage : ''} ${
+            neutralTitleBackground ? styles.titleNeutral : ''
+          }`}
+        >
+          {title}
+        </p>
       ) : (
         <p className={styles.standaloneTitle}>{title}</p>
       )}

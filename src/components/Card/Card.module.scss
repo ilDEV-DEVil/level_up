@@ -4,6 +4,13 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+
+  // nes.css vuole il tab del titolo largo quanto il testo (display: table),
+  // ma essendo figlio di un flex container in colonna verrebbe altrimenti
+  // stirato per default (align-items: stretch) alla larghezza della card.
+  > :global(.title) {
+    align-self: flex-start;
+  }
 }
 
 .standaloneTitle {
@@ -11,6 +18,12 @@
   font-family: $font-pixel;
   font-size: 0.75rem;
   line-height: 1.6;
+}
+
+.titleNeutral {
+  // !important necessario: la regola nes.css .nes-container.with-title > .title
+  // ha specificità pari/superiore e vince altrimenti indipendentemente dall'ordine
+  background-color: $color-white !important;
 }
 
 .titleWithImage {
