@@ -146,11 +146,41 @@
 }
 
 .ending {
+  position: relative;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: $space-md;
+}
+
+.muteButton {
+  position: absolute;
+  bottom: $space-sm;
+  right: $space-sm;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-accent;
+  border: 2px solid $color-white;
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-outline;
+  }
+}
+
+.muteIcon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  image-rendering: pixelated;
 }
 
 .endingHeading {

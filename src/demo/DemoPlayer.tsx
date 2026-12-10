@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { DEMO_CONTENT } from '../content/demoContent';
 import type { DemoContent, DemoStep } from '../content/types';
 import PlaceholderImage from '../components/PlaceholderImage/PlaceholderImage';
 import CtaButton from '../components/CtaButton/CtaButton';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { interpolate, NARRATOR_DISPLAY_NAME } from './interpolate';
+import speakerOnIcon from '../assets/demo/speaker-on.png';
+import speakerMutedIcon from '../assets/demo/speaker-muted.png';
 import styles from './DemoPlayer.module.scss';
 
 interface DemoPlayerProps {
@@ -30,6 +32,9 @@ export default function DemoPlayer({ protagonistName }: DemoPlayerProps) {
     stepIndex: 0,
   });
 
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [isMuted, setIsMuted] = useState(false);
+
   useEffect(() => {
     if (!content.backgroundMusic) return;
 
@@ -38,11 +43,20 @@ export default function DemoPlayer({ protagonistName }: DemoPlayerProps) {
     audio.volume = 0.4;
     // Se il browser blocca l'autoplay non blocchiamo la demo per questo.
     audio.play().catch(() => {});
+    audioRef.current = audio;
 
     return () => {
       audio.pause();
+      audioRef.current = null;
     };
   }, []);
+
+  function toggleMute() {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.muted = !audio.muted;
+    setIsMuted(audio.muted);
+  }
 
   const tokens = { protagonistName, narratorName: NARRATOR_DISPLAY_NAME };
   const currentChapter = chapters[position.chapterIndex];
@@ -73,6 +87,20 @@ export default function DemoPlayer({ protagonistName }: DemoPlayerProps) {
   if (!currentStep) {
     return (
       <div className={`nes-container is-dark ${styles.ending}`}>
+        {content.backgroundMusic && (
+          <button
+            type="button"
+            onClick={toggleMute}
+            className={styles.muteButton}
+            aria-label={isMuted ? 'Attiva audio' : 'Disattiva audio'}
+          >
+            <img
+              src={isMuted ? speakerMutedIcon : speakerOnIcon}
+              alt=""
+              className={styles.muteIcon}
+            />
+          </button>
+        )}
         <h2 className={styles.endingHeading}>{content.ending.heading}</h2>
         <p className={styles.endingBody}>{content.ending.body}</p>
         <CtaButton label="Richiedi la tua avventura" variant="primary" />
@@ -122,6 +150,21 @@ export default function DemoPlayer({ protagonistName }: DemoPlayerProps) {
             />
           )}
         </div>
+
+        {content.backgroundMusic && (
+          <button
+            type="button"
+            onClick={toggleMute}
+            className={styles.muteButton}
+            aria-label={isMuted ? 'Attiva audio' : 'Disattiva audio'}
+          >
+            <img
+              src={isMuted ? speakerMutedIcon : speakerOnIcon}
+              alt=""
+              className={styles.muteIcon}
+            />
+          </button>
+        )}
       </div>
 
       <div className={styles.overlayBottom}>
