@@ -1,4 +1,5 @@
 @use '../../styles/tokens' as *;
+@use '../../styles/breakpoints' as *;
 
 .swiper {
   width: 100%;
@@ -8,31 +9,52 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 320px;
+
+    @include respond-to('tablet') {
+      min-height: 320px;
+    }
   }
 
   :global(.swiper-slide) > :global(*) {
     width: 100%;
   }
 
-  // Freccette di navigazione → arancione, stile pixel
+  // <picture> è inline di default: forziamo un box a piena larghezza perché
+  // l'<img> al suo interno possa effettivamente ricevere width:100%
+  :global(picture) {
+    display: block;
+    width: 100%;
+  }
+
+  // Freccette di navigazione → nascoste su mobile (si naviga con lo swipe
+  // o i pallini), visibili da tablet in su, stile pixel arancione
   :global(.swiper-button-next),
   :global(.swiper-button-prev) {
+    display: none;
     color: $color-accent;
 
     &::after {
       font-size: 1.5rem;
       font-weight: 700;
     }
+
+    @include respond-to('tablet') {
+      display: flex;
+    }
   }
 
-  // Pallini di paginazione → arancione quando attivi
+  // Pallini di paginazione → arancione quando attivi, più compatti su mobile
   :global(.swiper-pagination-bullet) {
     background: $color-grey;
     opacity: 0.6;
     border-radius: 0;
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
+
+    @include respond-to('tablet') {
+      width: 10px;
+      height: 10px;
+    }
   }
 
   :global(.swiper-pagination-bullet-active) {
@@ -45,33 +67,17 @@
   width: 100%;
   height: auto;
   display: block;
-  max-height: 500px;
-  object-fit: contain;
-}
+  border-radius: $radius-md;
 
-.placeholderSlide {
-  width: 100%;
-  min-height: 320px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: $space-sm;
-  padding: $space-lg;
-  background-color: $color-black;
-  color: $color-white;
-  text-align: center;
-}
+  // Sotto i 768px si carica il crop verticale pensato per mobile (vedi
+  // <source> in HeroCarousel.tsx): qui lo facciamo riempire un riquadro
+  // ritratto invece di schiacciarlo nel contain pensato per il panoramico.
+  aspect-ratio: 0.46;
+  object-fit: cover;
 
-.placeholderLabel {
-  margin: 0;
-  font-family: $font-heading;
-  font-weight: 600;
-  font-size: 1.125rem;
-}
-
-.placeholderHint {
-  margin: 0;
-  font-size: 0.875rem;
-  opacity: 0.7;
+  @include respond-to('tablet') {
+    aspect-ratio: auto;
+    max-height: 500px;
+    object-fit: contain;
+  }
 }
