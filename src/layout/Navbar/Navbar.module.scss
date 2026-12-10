@@ -72,7 +72,7 @@
 
   &.open span {
     &:nth-child(1) {
-      transform: rotate(45deg) translate(10px, 10px);
+      transform: translate(0, 8px) rotate(45deg);
     }
 
     &:nth-child(2) {
@@ -80,7 +80,7 @@
     }
 
     &:nth-child(3) {
-      transform: rotate(-45deg) translate(7px, -7px);
+      transform: translate(0, -8px) rotate(-45deg);
     }
   }
 
