@@ -4,6 +4,7 @@ import narratoreImage from '../assets/demo/michela2.png';
 import protagonistaImage from '../assets/demo/nimesh-2.png';
 import babboNataleImage from '../assets/demo/babbo-natale.png';
 import soggiornoImage from '../assets/demo/soggiorno.png';
+import backgroundMusic from '../assets/demo/jingle-bit-adventure.mp3';
 
 // Prologo + Capitolo 1 della trama natalizia predefinita (Pacchetto 1 — Natale).
 // Prologo e Capitolo 1 condividono lo stesso sfondo (soggiorno con camino e
@@ -14,6 +15,7 @@ export const DEMO_CONTENT = {
   subtitle: 'Una straordinaria disavventura di {{protagonistName}}',
   disclaimer:
     'Questa anteprima mostra il Prologo e il primo capitolo della trama natalizia predefinita (Pacchetto 1). Scelte multiple incluse. La resa grafica qui mostrata è puramente di esempio, non quella definitiva: serve solo a dare un\'idea del concept e delle vibes dell\'avventura.',
+  backgroundMusic,
 
   characters: {
     Protagonista: { name: '{{protagonistName}}', image: protagonistaImage },

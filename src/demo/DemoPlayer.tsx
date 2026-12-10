@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { DEMO_CONTENT } from '../content/demoContent';
 import type { DemoContent, DemoStep } from '../content/types';
 import PlaceholderImage from '../components/PlaceholderImage/PlaceholderImage';
@@ -29,6 +29,20 @@ export default function DemoPlayer({ protagonistName }: DemoPlayerProps) {
     steps: chapters[0].dialogues,
     stepIndex: 0,
   });
+
+  useEffect(() => {
+    if (!content.backgroundMusic) return;
+
+    const audio = new Audio(content.backgroundMusic);
+    audio.loop = true;
+    audio.volume = 0.4;
+    // Se il browser blocca l'autoplay non blocchiamo la demo per questo.
+    audio.play().catch(() => {});
+
+    return () => {
+      audio.pause();
+    };
+  }, []);
 
   const tokens = { protagonistName, narratorName: NARRATOR_DISPLAY_NAME };
   const currentChapter = chapters[position.chapterIndex];

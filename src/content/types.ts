@@ -81,6 +81,7 @@ export interface DemoContent {
   title: string;
   subtitle: string;
   disclaimer: string;
+  backgroundMusic?: string;
   characters: Record<string, DemoCharacter>;
   chapters: DemoChapter[];
   ending: {
