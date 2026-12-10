@@ -36,7 +36,12 @@ export default function Packages() {
                 {PACKAGE_COMPARISON.map((row) => {
                   const cell = row.values[pkgIndex];
                   return (
-                    <li key={row.label} className={styles.compareRow}>
+                    <li
+                      key={row.label}
+                      className={`${styles.compareRow} ${
+                        pkg.id === 'completo' ? styles.rowOnAccent : ''
+                      }`}
+                    >
                       <span
                         className={`${styles.compareLabel} ${
                           pkg.id === 'completo' ? styles.labelOnAccent : ''

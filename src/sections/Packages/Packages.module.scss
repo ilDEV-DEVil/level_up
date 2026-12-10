@@ -41,6 +41,12 @@
   &:last-child {
     border-bottom: none;
   }
+
+  // Sul pacchetto "Completo" (sfondo arancione) il divider grigio chiaro
+  // si confonde con lo sfondo: lo scuriamo per restare visibile
+  &.rowOnAccent {
+    border-bottom-color: rgba($color-black, 0.2);
+  }
 }
 
 .compareLabel {
