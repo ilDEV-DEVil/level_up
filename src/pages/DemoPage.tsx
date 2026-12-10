@@ -5,10 +5,12 @@ import Footer from '../layout/Footer/Footer';
 import DemoDisclaimer from '../demo/DemoDisclaimer';
 import DemoNamePrompt from '../demo/DemoNamePrompt';
 import DemoPlayer from '../demo/DemoPlayer';
+import { useScrollOnNavigate } from '../hooks/useScrollOnNavigate';
 import styles from './DemoPage.module.scss';
 
 export default function DemoPage() {
   const [protagonistName, setProtagonistName] = useState<string | null>(null);
+  useScrollOnNavigate();
 
   return (
     <>
