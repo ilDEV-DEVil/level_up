@@ -80,6 +80,18 @@
   }
 }
 
+.primaryCtaAnchor {
+  @media (max-width: $bp-tablet - 1px) {
+    width: 100%;
+  }
+}
+
+.primaryCta {
+  @media (max-width: $bp-tablet - 1px) {
+    width: 100%;
+  }
+}
+
 .secondaryCta {
   font-size: 0.75rem;
 
