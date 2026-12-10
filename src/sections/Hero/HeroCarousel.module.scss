@@ -67,15 +67,17 @@
   width: 100%;
   height: auto;
   display: block;
-  border-radius: $radius-md;
 
   // Sotto i 768px si carica il crop verticale pensato per mobile (vedi
   // <source> in HeroCarousel.tsx): qui lo facciamo riempire un riquadro
   // ritratto invece di schiacciarlo nel contain pensato per il panoramico.
+  // Niente angoli arrotondati: il carosello tocca i bordi dello schermo
+  // (vedi .visual in Hero.module.scss), un bordo stondato stonerebbe.
   aspect-ratio: 0.46;
   object-fit: cover;
 
   @include respond-to('tablet') {
+    border-radius: $radius-md;
     aspect-ratio: auto;
     max-height: 500px;
     object-fit: contain;

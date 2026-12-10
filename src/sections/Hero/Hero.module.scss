@@ -2,8 +2,13 @@
 @use '../../styles/breakpoints' as *;
 
 .hero {
-  padding: $space-2xl $space-lg 4rem;
+  // Su mobile niente padding sopra, attaccato alla navbar
+  padding: 0 $space-lg 4rem;
   background-color: $color-white;
+
+  @include respond-to('tablet') {
+    padding: $space-2xl $space-lg 4rem;
+  }
 }
 
 .content {
@@ -12,7 +17,7 @@
   gap: $space-2xl;
 
   @media (max-width: $bp-tablet - 1px) {
-    flex-direction: column-reverse;
+    flex-direction: column;
     gap: $space-xl;
   }
 }
@@ -53,8 +58,15 @@
   padding: 0;
   overflow: hidden;
 
+  // Full-bleed: annulla il padding orizzontale accumulato da .hero +
+  // Container (2 × $space-lg per lato) per toccare i bordi dello schermo.
+  // Larghezza esplicita (non "auto"): .visual è un flex item, e "auto" +
+  // margini negativi non si espande in modo affidabile come nel flusso
+  // normale — risultato: larghezza rotta, Swiper misura 0 e sparisce tutto.
   @media (max-width: $bp-tablet - 1px) {
-    width: 100%;
+    width: calc(100% + #{$space-lg * 4});
+    margin-left: $space-lg * -2;
+    margin-right: $space-lg * -2;
   }
 }
 
