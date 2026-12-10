@@ -37,7 +37,7 @@ export const PACKAGE_COMPARISON: PackageComparisonRow[] = [
   {
     label: 'Personaggi',
     values: [
-      { value: '1', status: 'confirmed' },
+      { value: '2', status: 'confirmed' },
       { value: '3', status: 'confirmed' },
       { value: 'Fino a 6', status: 'confirmed' },
     ],
@@ -48,6 +48,14 @@ export const PACKAGE_COMPARISON: PackageComparisonRow[] = [
       { value: 'predefiniti', status: 'confirmed' },
       { value: '3 (uno per personaggio)', status: 'confirmed' },
       { value: '6 (uno per personaggio)', status: 'confirmed' },
+    ],
+  },
+  {
+    label: 'Musica personalizzata',
+    values: [
+      { value: 'No', status: 'confirmed' },
+      { value: 'No', status: 'confirmed' },
+      { value: 'Sì', status: 'confirmed' },
     ],
   },
   {
