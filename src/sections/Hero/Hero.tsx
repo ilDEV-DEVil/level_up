@@ -17,10 +17,12 @@ export default function Hero() {
             <p className={styles.subtitle}>{COPY.heroSubtitle}</p>
 
             <div className={styles.cta}>
-              <CtaButton
-                label="Crea la tua avventura"
-                variant="primary"
-              />
+              <div id="hero-cta-anchor">
+                <CtaButton
+                  label="Crea la tua avventura"
+                  variant="primary"
+                />
+              </div>
               <Link to="/demo" className={`nes-btn ${styles.secondaryCta}`}>
                 Prova la demo
               </Link>

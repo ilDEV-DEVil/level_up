@@ -28,3 +28,10 @@
 .button {
   display: inline-block;
 }
+
+// L'id non è trasformato dai CSS Modules: wrapper del CTA osservato da
+// useCtaFlip. display:inline-block per restare centrato da text-align
+// come il bottone che avvolge.
+#final-cta-anchor {
+  display: inline-block;
+}

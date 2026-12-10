@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { NAV_LINKS } from '../../content/nav';
 import CtaButton from '../../components/CtaButton/CtaButton';
+import { useCtaFlip } from '../../hooks/useCtaFlip';
 import styles from './Navbar.module.scss';
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navCtaRef = useCtaFlip();
 
   return (
     <nav className={styles.navbar}>
@@ -38,11 +40,13 @@ export default function Navbar() {
           </ul>
 
           <div className={styles.cta}>
-            <CtaButton
-              label="Crea la tua avventura"
-              variant="primary"
-              className={styles.ctaButton}
-            />
+            <div ref={navCtaRef} className={styles.flipAnchor}>
+              <CtaButton
+                label="Crea la tua avventura"
+                variant="primary"
+                className={styles.ctaButton}
+              />
+            </div>
           </div>
         </div>
       </div>

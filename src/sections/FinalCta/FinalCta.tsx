@@ -10,11 +10,13 @@ export default function FinalCta() {
         <div className={styles.content}>
           <h2>{COPY.footerCTA}</h2>
           <p>{COPY.promise}</p>
-          <CtaButton
-            label={COPY.footerCTASecondary}
-            variant="primary"
-            className={styles.button}
-          />
+          <div id="final-cta-anchor">
+            <CtaButton
+              label={COPY.footerCTASecondary}
+              variant="primary"
+              className={styles.button}
+            />
+          </div>
         </div>
       </Container>
     </section>

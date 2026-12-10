@@ -190,3 +190,10 @@
     width: 100%;
   }
 }
+
+// Wrapper animato via JS (useCtaFlip): opacità/transform impostati
+// inline, qui solo un aiuto per un rendering più fluido dell'animazione.
+.flipAnchor {
+  display: inline-block;
+  will-change: transform, opacity;
+}
