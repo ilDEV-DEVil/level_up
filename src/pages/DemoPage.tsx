@@ -1,17 +1,25 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../layout/Navbar/Navbar';
 import Footer from '../layout/Footer/Footer';
 import DemoDisclaimer from '../demo/DemoDisclaimer';
-import DemoChapter from '../demo/DemoChapter';
+import DemoNamePrompt from '../demo/DemoNamePrompt';
+import DemoPlayer from '../demo/DemoPlayer';
 import styles from './DemoPage.module.scss';
 
 export default function DemoPage() {
+  const [protagonistName, setProtagonistName] = useState<string | null>(null);
+
   return (
     <>
       <Navbar />
       <main className={styles.demo}>
         <DemoDisclaimer />
-        <DemoChapter />
+        {protagonistName === null ? (
+          <DemoNamePrompt onSubmit={setProtagonistName} />
+        ) : (
+          <DemoPlayer protagonistName={protagonistName} />
+        )}
         <div className={styles.nav}>
           <Link to="/#pacchetti" className={styles.link}>
             ← Torna ai pacchetti

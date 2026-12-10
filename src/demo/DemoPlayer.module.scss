@@ -1,0 +1,151 @@
+@use '../styles/tokens' as *;
+@use '../styles/breakpoints' as *;
+@use '../styles/mixins' as *;
+
+.sceneWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.stage {
+  position: relative;
+  z-index: 0; // crea un contesto di stacking locale: badge/personaggio/fondale restano
+              // "incapsulati" e si confrontano come un'unica unità con .overlayBottom
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: $radius-lg;
+  background-color: $color-black;
+}
+
+.ambience {
+  position: absolute;
+  inset: 0;
+}
+
+.ambienceImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.badge {
+  position: absolute;
+  top: $space-sm;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  max-width: min(92%, 420px);
+  padding: $space-xs $space-sm;
+  margin: 0;
+}
+
+.badgeText {
+  margin: 0;
+  font-family: $font-pixel;
+  font-size: 0.6rem;
+  line-height: 1.5;
+  text-align: center;
+
+  @include respond-to('tablet') {
+    font-size: 0.7rem;
+  }
+}
+
+.characterSlot {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(96px, 38%, 220px);
+  z-index: 1;
+}
+
+.characterImage {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  border-radius: $radius-md;
+  image-rendering: pixelated;
+  margin-top: 50%
+}
+
+.overlayBottom {
+  margin-top: $space-md;
+  width: 100%;
+
+  @include respond-to('tablet') {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4%;
+    width: 90%;
+    max-width: 640px;
+    margin: 0 auto;
+    z-index: 1;
+  }
+}
+
+.dialogue {
+  width: 100%;
+}
+
+.animated {
+  animation: fadeIn $transition-base $transition-easing;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.text {
+  margin: 0 0 $space-md 0;
+  font-family: $font-body;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.nextButton {
+  margin-top: $space-xs;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  align-items: stretch;
+}
+
+.progress {
+  margin: 0;
+  font-size: 0.875rem;
+  color: $color-grey;
+  text-align: right;
+}
+
+.ending {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-md;
+}
+
+.endingHeading {
+  margin: 0;
+  color: $color-white;
+}
+
+.endingBody {
+  margin: 0;
+  color: $color-grey-light;
+}
