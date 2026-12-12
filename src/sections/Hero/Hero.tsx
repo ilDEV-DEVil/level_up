@@ -13,7 +13,6 @@ export default function Hero() {
           <div className={styles.text}>
             <p className={styles.payoff}>{COPY.payoff}</p>
             <h1>{COPY.headline}</h1>
-            <p className={styles.promise}>{COPY.promise}</p>
             <p className={styles.subtitle}>{COPY.heroSubtitle}</p>
 
             <div className={styles.cta}>

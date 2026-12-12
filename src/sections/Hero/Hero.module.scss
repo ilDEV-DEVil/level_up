@@ -25,6 +25,10 @@
 .text {
   flex: 1;
   min-width: 0;
+
+  h1 {
+    padding-bottom: $space-md;
+  }
 }
 
 .payoff {
@@ -35,14 +39,6 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
-}
-
-.promise {
-  margin: 0 0 $space-md 0;
-  font-size: 1.5rem;
-  color: $color-black;
-  font-weight: 500;
-  line-height: 1.6;
 }
 
 .subtitle {

@@ -9,7 +9,6 @@ export default function FinalCta() {
       <Container>
         <div className={styles.content}>
           <h2>{COPY.footerCTA}</h2>
-          <p>{COPY.promise}</p>
           <div id="final-cta-anchor">
             <CtaButton
               label={COPY.footerCTASecondary}

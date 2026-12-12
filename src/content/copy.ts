@@ -7,8 +7,7 @@ export const COPY = {
 
   // Proposta (modificabile)
   payoff: 'La vostra storia. Il vostro videogioco.',
-  promise: 'Non è un video da guardare. È un\'avventura da vivere.',
-  headline: 'E se i tuoi amici diventassero i protagonisti di un videogioco?',
+  headline: 'I tuoi amici protagonisti di un videogioco',
 
   // Hero
   heroSubtitle:
