@@ -8,9 +8,18 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  // Una colonna piena su mobile, senza larghezza minima forzata: con
+  // minmax(280px, 1fr) applicato già da questa dimensione, su schermi
+  // stretti (< 360px circa) la card sfora oltre il bordo destro del
+  // Container, mentre quello sinistro resta normale — da qui l'effetto
+  // "più padding a sinistra" segnalato.
+  grid-template-columns: 1fr;
   gap: $space-lg;
   margin-top: $space-xl;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
 
   @include respond-to('desktop') {
     grid-template-columns: repeat(3, 1fr);
