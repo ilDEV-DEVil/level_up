@@ -34,7 +34,7 @@ export default function HeroCarousel() {
       autoplay={
         prefersReducedMotion
           ? false
-          : { delay: 4000, disableOnInteraction: false }
+          : { delay: 6000, disableOnInteraction: false }
       }
       className={styles.swiper}
     >
