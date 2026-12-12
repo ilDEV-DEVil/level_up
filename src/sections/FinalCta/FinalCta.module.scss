@@ -5,6 +5,11 @@
   background: linear-gradient(135deg, $color-black 0%, #1a1a1a 100%);
   color: $color-white;
   text-align: center;
+
+  @media (max-width: $bp-tablet - 1px) {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
 
 .content {
@@ -14,7 +19,7 @@
   h2 {
     margin: 0 0 $space-md 0;
     color: $color-white;
-    font-size: 2rem;
+    font-size: clamp(1.1rem, 5vw, 2rem);
   }
 
   p {

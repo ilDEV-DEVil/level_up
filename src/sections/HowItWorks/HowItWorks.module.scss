@@ -48,7 +48,7 @@
 
   h3 {
     margin: 0 0 $space-sm 0;
-    font-size: 1.125rem;
+    font-size: clamp(0.75rem, 2.5vw, 1.125rem);
     color: $color-black;
   }
 
